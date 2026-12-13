@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oxoo. store, everything behind your shop</title>
+<meta name="description" content="One system for your shop counter, online store, wholesale buyers and resellers. Same catalog, same stock, same ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1220;
+  --body:#43536b;
+  --muted:#7c8aa0;
+  --cobalt:#2563eb;
+  --cobalt-dark:#1d4fd0;
+  --coral:#ff6b5e;
+  --line:#e5eaf2;
+  --tint:#f6f8fc;
+  --radius:20px;
+  --shadow-shot:0 1px 2px rgb(11 18 32/.05),0 24px 48px -16px rgb(11 18 32/.22);
+  --shadow-card:0 1px 2px rgb(11 18 32/.04),0 12px 32px -12px rgb(11 18 32/.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:#fff;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--cobalt);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.032em;line-height:1.06;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(2.55rem,5.6vw,4.3rem);letter-spacing:-.04em;line-height:1.02}
+h2{font-size:clamp(2rem,3.8vw,2.8rem)}
+.lede{font-size:clamp(1.08rem,1.6vw,1.25rem);line-height:1.6;color:var(--body)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor}
+.eyebrow.center::after{content:"";width:26px;height:2px;border-radius:2px;background:currentColor}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgb(255 255 255/.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 24px;max-width:1160px;margin:0 auto}
+.logo{font-weight:800;letter-spacing:-.045em;font-size:1.85rem;line-height:1;display:inline-flex;align-items:baseline;gap:8px}
+.logo .x{color:var(--coral)}
+.logo .dot{color:var(--cobalt);margin:0 1px}
+.logo .store{font-size:.62rem;font-weight:700;letter-spacing:.42em;color:var(--muted)}
+nav{display:flex;gap:34px;font-size:.93rem;font-weight:550;color:var(--body)}
+nav a{padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+nav a:hover{color:var(--ink);border-color:var(--coral)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-weight:650;font-size:.98rem;line-height:1;
+  padding:15px 26px;border-radius:999px;border:1px solid transparent;
+  cursor:pointer;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;
+}
+.btn .arr{transition:transform .15s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 10px 24px -10px rgb(11 18 32/.5)}
+.btn-ink:hover{background:#1a2740;transform:translateY(-1px)}
+.btn-cobalt{background:var(--cobalt);color:#fff;box-shadow:0 10px 24px -10px rgb(37 99 235/.65)}
+.btn-cobalt:hover{background:var(--cobalt-dark);transform:translateY(-1px)}
+.btn-ghost{background:#fff;border-color:#cfd9e8;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn-sm{padding:0 16px;height:1.85rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgb(37 99 235/.45);outline-offset:2px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(56rem 30rem at 50% -14rem,rgb(37 99 235/.13),transparent 62%),
+    radial-gradient(36rem 20rem at 88% -6rem,rgb(255 107 94/.12),transparent 58%),
+    linear-gradient(#fff,#fff);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line),transparent);
+}
+.hero-in{padding:88px 24px 56px;text-align:center;position:relative;z-index:1}
+.hero .eyebrow{color:var(--coral)}
+.hero h1{max-width:17.5ch;margin:22px auto 0}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:0;right:0;bottom:-.14em;width:100%;height:.22em}
+.hero .lede{max-width:42rem;margin:26px auto 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.hero-note{margin-top:18px;font-size:.88rem;color:var(--muted)}
+
+/* screenshots */
+.hero-shot{position:relative;max-width:1080px;margin:8px auto 0;padding:0 24px}
+.hero-shot::before,.hero-shot::after{
+  content:"";position:absolute;border-radius:28px;z-index:0;
+}
+.hero-shot::before{inset:26px -6px -26px 46%;background:rgb(37 99 235/.09);transform:rotate(1.1deg)}
+.hero-shot::after{inset:40px 58% -18px -6px;background:rgb(255 107 94/.1);transform:rotate(-1deg)}
+.shot{
+  position:relative;z-index:1;background:#fff;
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow-shot);
+}
+.shot-bar{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 16px;background:#fbfcfe;border-bottom:1px solid var(--line);
+}
+.shot-dots{display:flex;gap:7px}
+.shot-dots i{width:11px;height:11px;border-radius:50%;background:#dde5f0}
+.shot-dots i:first-child{background:#ffb3ab}
+.shot-dots i:nth-child(2){background:#ffd9a8}
+.shot-dots i:nth-child(3){background:#b7e4c7}
+.shot-url{
+  flex:1;max-width:380px;margin:0 auto;text-align:center;
+  font-size:.78rem;font-weight:550;color:var(--muted);
+  background:#eef2f8;border-radius:8px;padding:5px 14px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.shot-bar .spacer{width:47px}
+.caption{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1080px;margin:44px auto 0;padding:0 24px;
+  font-size:.85rem;color:var(--muted);
+}
+.caption b{color:var(--body);font-weight:650}
+.hero-band{padding-bottom:104px}
+
+/* sections */
+section{scroll-margin-top:84px}
+.section{padding:104px 0}
+.section-head{max-width:44rem}
+.section-head.center{margin:0 auto;text-align:center}
+.section-head h2{margin-top:18px}
+.section-head p{margin-top:16px;color:var(--body);font-size:1.08rem}
+
+/* system diagram */
+.system{background:var(--tint);border-block:1px solid var(--line)}
+.diagram{
+  margin-top:60px;display:grid;grid-template-columns:1fr 44px 1.12fr 44px 1fr;
+  align-items:stretch;
+}
+.col-label{
+  font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);text-align:center;margin-bottom:14px;
+}
+.col{display:flex;flex-direction:column}
+.node{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:19px 22px;box-shadow:0 1px 2px rgb(11 18 32/.04);
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+}
+.node + .node{margin-top:12px}
+.node h3{font-size:1.02rem;letter-spacing:-.02em}
+.node p{font-size:.9rem;color:var(--body);line-height:1.5;margin-top:3px}
+.node .tag{
+  align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;margin-bottom:9px;
+}
+.tag-coral{background:rgb(255 107 94/.13);color:#d84a3d}
+.tag-cobalt{background:rgb(37 99 235/.1);color:var(--cobalt-dark)}
+.connect{display:flex;align-items:center;justify-content:center;position:relative}
+.connect svg{width:44px;height:100%;min-height:120px}
+.center-node{
+  background:var(--ink);color:#fff;border-radius:24px;
+  padding:38px 36px;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 28px 56px -20px rgb(11 18 32/.45);position:relative;overflow:hidden;
+}
+.center-node::before{
+  content:"";position:absolute;inset:-40% -20% auto;height:70%;
+  background:radial-gradient(closest-side,rgb(37 99 235/.5),transparent);
+  pointer-events:none;
+}
+.center-node>*{position:relative;z-index:1}
+.center-node .logo{font-size:2.5rem}
+.center-node .logo .store{color:#8fa3c0}
+.center-node p{color:#b9c6da;font-size:.98rem;margin-top:16px;position:relative}
+.price-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;position:relative}
+.price-chips span{
+  font-size:.8rem;font-weight:600;color:#dbe6f7;
+  border:1px solid rgb(255 255 255/.22);border-radius:999px;padding:6px 13px;
+  background:rgb(255 255 255/.05);
+}
+.price-chips span b{color:#fff}
+.diagram-foot{
+  text-align:center;margin-top:40px;font-size:1.02rem;color:var(--body);
+}
+.diagram-foot b{color:var(--ink)}
+
+/* features */
+.features{display:flex;flex-direction:column;gap:120px}
+.feature{display:grid;grid-template-columns:1fr 1.18fr;gap:64px;align-items:center}
+.feature.flip{grid-template-columns:1.18fr 1fr}
+.feature .num{
+  font-size:.8rem;font-weight:800;letter-spacing:.18em;color:var(--muted);
+}
+.feature h2{margin-top:14px;font-size:clamp(1.85rem,3.2vw,2.5rem)}
+.feature .body{margin-top:16px;color:var(--body);font-size:1.06rem;max-width:32rem}
+.ticks{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:13px}
+.ticks li{position:relative;padding-left:34px;font-weight:560;color:#26344c}
+.ticks li::before{
+  content:"";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+  background:rgb(37 99 235/.1);
+}
+.ticks li::after{
+  content:"";position:absolute;left:6.5px;top:7.5px;width:8px;height:4.5px;
+  border-left:2px solid var(--cobalt);border-bottom:2px solid var(--cobalt);
+  transform:rotate(-45deg);
+}
+.feature .shot-wrap{position:relative}
+.feature .shot-wrap::before{
+  content:"";position:absolute;inset:22px -14px -22px 34px;border-radius:24px;z-index:0;
+}
+.feature .tint-cobalt::before{background:rgb(37 99 235/.08)}
+.feature .tint-coral::before{background:rgb(255 107 94/.09);inset:22px 34px -22px -14px}
+.feature .tint-mint::before{background:rgb(16 185 129/.09)}
+.shot-cap{margin-top:16px;font-size:.85rem;color:var(--muted);position:relative;z-index:1}
+.shot-cap b{color:var(--body);font-weight:650}
+
+/* audience */
+.audience{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.audience::before{
+  content:"";position:absolute;inset:-30% auto auto -10%;width:44rem;height:44rem;
+  background:radial-gradient(closest-side,rgb(37 99 235/.32),transparent);pointer-events:none;
+}
+.audience::after{
+  content:"";position:absolute;inset:auto -12% -45% auto;width:36rem;height:36rem;
+  background:radial-gradient(closest-side,rgb(255 107 94/.2),transparent);pointer-events:none;
+}
+.audience .wrap{position:relative;z-index:1}
+.audience .section-head .eyebrow{color:#ff9a8f}
+.audience .section-head p{color:#a9b9d1}
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.aud-card{
+  background:rgb(255 255 255/.045);border:1px solid rgb(255 255 255/.1);
+  border-radius:var(--radius);padding:32px 30px;position:relative;overflow:hidden;
+  transition:background .2s,transform .2s;
+}
+.aud-card:hover{background:rgb(255 255 255/.075);transform:translateY(-3px)}
+.aud-card .ghost{
+  position:absolute;top:6px;right:18px;font-size:4.6rem;font-weight:800;letter-spacing:-.05em;
+  color:rgb(255 255 255/.06);line-height:1;pointer-events:none;
+}
+.aud-card h3{font-size:1.22rem;max-width:12ch;position:relative}
+.aud-card p{color:#a9b9d1;font-size:.97rem;margin-top:12px;position:relative}
+.aud-card .rule{width:34px;height:3px;border-radius:3px;margin-bottom:22px}
+.rule-coral{background:var(--coral)}
+.rule-cobalt{background:#5b8cff}
+.rule-mint{background:#34d399}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.steps{list-style:none;margin-top:38px;display:flex;flex-direction:column}
+.steps li{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:750;font-size:.92rem;color:var(--cobalt-dark);background:rgb(37 99 235/.09);
+}
+.steps h3{font-size:1.05rem}
+.steps p{color:var(--body);font-size:.96rem;margin-top:2px}
+.form-card{
+  background:#fff;border:1px solid var(--line);border-radius:24px;
+  padding:38px 36px;box-shadow:var(--shadow-card);
+}
+.form-card h3{font-size:1.3rem}
+.form-card .sub{color:var(--body);font-size:.96rem;margin-top:6px}
+.field{margin-top:20px}
+.field label{display:block;font-size:.86rem;font-weight:650;margin-bottom:7px}
+.field label .opt{color:var(--muted);font-weight:500}
+.field input{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);
+  padding:14px 16px;border:1px solid #cfd9e8;border-radius:13px;background:#fbfcfe;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.field input::placeholder{color:#a3b1c6}
+.field input:focus{
+  outline:none;border-color:var(--cobalt);background:#fff;
+  box-shadow:0 0 0 4px rgb(37 99 235/.14);
+}
+.form-card .btn{width:100%;justify-content:center;margin-top:26px;padding:17px 26px;font-size:1.02rem}
+.form-note{text-align:center;font-size:.87rem;color:var(--muted);margin-top:16px}
+.form-done{
+  display:none;margin-top:18px;text-align:center;font-weight:600;font-size:.94rem;
+  color:#047857;background:rgb(16 185 129/.09);border:1px solid rgb(16 185 129/.25);
+  border-radius:12px;padding:13px 16px;
+}
+.form-done.show{display:block}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--tint)}
+.footer-in{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  padding:42px 24px;max-width:1160px;margin:0 auto;
+}
+.footer-in .logo{font-size:1.55rem}
+.footer-meta{font-size:.9rem;color:var(--muted);text-align:right}
+.footer-meta b{color:var(--body);font-weight:650}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none !important}
+}
+
+/* responsive */
+@media (max-width:960px){
+  nav{display:none}
+  .diagram{grid-template-columns:1fr;gap:0}
+  .connect{height:52px}
+  .connect svg{transform:rotate(90deg);width:52px;height:44px;min-height:0}
+  .center-node{padding:34px 28px}
+  .feature,.feature.flip{grid-template-columns:1fr;gap:40px}
+  .feature.flip .shot-wrap{order:2}
+  .aud-grid{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr;gap:48px}
+  .section{padding:76px 0}
+  .features{gap:88px}
+  .hero-in{padding:64px 24px 44px}
+  .hero-band{padding-bottom:76px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .header-in{padding:14px 20px}
+  .logo{font-size:1.6rem}
+  .btn.btn-sm{height:1.6rem;padding:0 13px}
+  .btn{padding:14px 22px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .eyebrow{letter-spacing:.08em;font-size:.68rem;white-space:nowrap}
+  .shot-url{display:none}
+  .shot-bar .spacer{display:none}
+  .form-card{padding:30px 24px}
+  .caption{margin-top:36px}
+  .footer-meta{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#"><span>o<span class="x">x</span>oo<span class="dot">.</span></span><span class="store">STORE</span></a>
+    <nav>
+      <a href="#system">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#who">Who it is for</a>
+      <a href="#book">Book a meeting</a>
+    </nav>
+    <a href="#book" class="btn btn-cobalt btn-sm">Book a meeting</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <p class="eyebrow center">Retail · Wholesale · Resellers · POS</p>
+    <h1>Everything behind your shop, managed in <span class="u">one place<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 6, 210 6, 296 13" fill="none" stroke="#ff6b5e" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+    <p class="lede">Your shop counter, your online store, your wholesale buyers and your resellers sell from the same catalog and the same stock. Inventory, employees and finances live in the same system.</p>
+    <div class="hero-cta">
+      <a href="#book" class="btn btn-ink">Book a meeting with DSS <span class="arr">&rarr;</span></a>
+      <a href="#system" class="btn btn-ghost">See how it works</a>
+    </div>
+    <p class="hero-note">No price list. Pricing is agreed in the meeting, around your shop.</p>
+  </div>
+</section>
+
+<div class="hero-band">
+  <div class="hero-shot reveal">
+    <figure class="shot">
+      <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url">oxoo admin, demo shop</span><span class="spacer"></span></div>
+      <img src="shots/01-overview.png" alt="Oxoo admin overview with sample shop data">
+    </figure>
+  </div>
+  <p class="caption"><span><b>The back office.</b> Sales, stock, money and what needs attention, on one screen.</span><span>Real screenshot, sample shop data.</span></p>
+</div>
+
+<section id="system" class="system">
+  <div class="wrap section">
+    <div class="section-head center reveal">
+      <p class="eyebrow center" style="color:var(--cobalt)">How it works</p>
+      <h2>One app, not twelve.</h2>
+      <p>Your shop counter, your online store, wholesale buyers and resellers all sell from the same stock, at their own prices, and the money lands in the same ledger.</p>
+    </div>
+
+    <div class="diagram reveal">
+      <div class="col">
+        <p class="col-label">Where you sell</p>
+        <div class="node"><span class="tag tag-coral">Counter</span><h3>Shop counter</h3><p>POS, receipts, cashier sessions</p></div>
+        <div class="node"><span class="tag tag-coral">Online</span><h3>Online store</h3><p>Cash on delivery, courier booking</p></div>
+        <div class="node"><span class="tag tag-coral">Trade</span><h3>Wholesale and resellers</h3><p>Their own prices, their own portal</p></div>
+      </div>
+
+      <div class="connect" aria-hidden="true">
+        <svg viewBox="0 0 44 300" preserveAspectRatio="none">
+          <path d="M2 42 C 24 42, 20 150, 40 150" fill="none" stroke="#c3d2ea" stroke-width="2"/>
+          <path d="M2 150 L40 150" fill="none" stroke="#c3d2ea" stroke-width="2"/>
+          <path d="M2 258 C 24 258, 20 150, 40 150" fill="none" stroke="#c3d2ea" stroke-width="2"/>
+          <path d="M34 143 L42 150 L34 157" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="col">
+        <p class="col-label">One system</p>
+        <div class="center-node">
+          <p class="logo"><span>o<span class="x">x</span>oo<span class="dot">.</span></span><span class="store">STORE</span></p>
+          <p>One catalog. One stock count across branches. Four prices on every product, so each way of selling keeps its own margin.</p>
+          <div class="price-chips">
+            <span><b>Sourcing</b> price</span>
+            <span><b>Reseller</b> price</span>
+            <span><b>Wholesale</b> price</span>
+            <span><b>Retail</b> price</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connect" aria-hidden="true">
+        <svg viewBox="0 0 44 300" preserveAspectRatio="none">
+          <path d="M4 150 C 24 150, 20 42, 42 42" fill="none" stroke="#c3d2ea" stroke-width="2"/>
+          <path d="M4 150 L42 150" fill="none" stroke="#c3d2ea" stroke-width="2"/>
+          <path d="M4 150 C 24 150, 20 258, 42 258" fill="none" stroke="#c3d2ea" stroke-width="2"/>
+          <path d="M36 35 L44 42 L36 49" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 143 L44 150 L36 157" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 251 L44 258 L36 265" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="col">
+        <p class="col-label">What stays in order</p>
+        <div class="node"><span class="tag tag-cobalt">Stock</span><h3>Inventory</h3><p>Branches, batches, expiry, labels</p></div>
+        <div class="node"><span class="tag tag-cobalt">Money</span><h3>Money</h3><p>Ledger, expenses, payroll, payouts</p></div>
+        <div class="node"><span class="tag tag-cobalt">Proof</span><h3>Reports</h3><p>Sales, stock, accountant export</p></div>
+      </div>
+    </div>
+
+    <p class="diagram-foot reveal">Sell in one place, <b>stock drops everywhere.</b> No syncing between tools, because there is only one tool.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap section features">
+
+    <div class="feature reveal">
+      <div>
+        <p class="num">01 &nbsp;·&nbsp; ONE STOCK, FOUR PRICES</p>
+        <h2>Sell the same product four ways, without four spreadsheets</h2>
+        <p class="body">Every product carries its sourcing, reseller, wholesale and retail price. A sale at the counter, online, wholesale or through a reseller updates the same stock, the same money, the same reports.</p>
+        <ul class="ticks">
+          <li>No overselling between channels</li>
+          <li>Branch stock and transfers</li>
+          <li>Batch and expiry tracking</li>
+        </ul>
+      </div>
+      <div class="shot-wrap tint-cobalt">
+        <figure class="shot">
+          <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url">products</span><span class="spacer"></span></div>
+          <img src="shots/03-products.png" alt="Product list with wholesale and retail prices and stock">
+        </figure>
+        <p class="shot-cap"><b>Products.</b> Prices for every channel and stock, side by side.</p>
+      </div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="shot-wrap tint-coral">
+        <figure class="shot">
+          <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url">point of sale</span><span class="spacer"></span></div>
+          <img src="shots/02-pos.png" alt="Point of sale with a sample cart">
+        </figure>
+        <p class="shot-cap"><b>Point of sale.</b> The counter sale, with photos, prices and the cart.</p>
+      </div>
+      <div>
+        <p class="num">02 &nbsp;·&nbsp; POINT OF SALE</p>
+        <h2>The counter is part of the system, not a separate till</h2>
+        <p class="body">Scan, sell, print. Returns, cashier sessions and parked carts included. Thermal receipts and invoice PDFs, with stock updated the moment the sale closes.</p>
+        <ul class="ticks">
+          <li>Camera barcode scanning</li>
+          <li>Thermal and PDF receipts</li>
+          <li>Cashier sessions and returns</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <p class="num">03 &nbsp;·&nbsp; MONEY AND PEOPLE</p>
+        <h2>Know where the money went, and who did what</h2>
+        <p class="body">Payments, expenses, budgets, payroll and employee loans in one ledger. Roles and an audit trail for every staff account, so the numbers can be trusted at month end.</p>
+        <ul class="ticks">
+          <li>Master ledger and expenses</li>
+          <li>Payroll and staff loans</li>
+          <li>Accountant export</li>
+        </ul>
+      </div>
+      <div class="shot-wrap tint-mint">
+        <figure class="shot">
+          <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url">online orders</span><span class="spacer"></span></div>
+          <img src="shots/05-online-orders.png" alt="Online orders from pending to fulfilled">
+        </figure>
+        <p class="shot-cap"><b>Online orders.</b> Pending to fulfilled, with the money attached.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="who" class="audience">
+  <div class="wrap section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Who it is for</p>
+      <h2>Built for how shops here actually sell</h2>
+      <p>Cash on delivery, courier runs, counter sales and trade buyers are not add-ons. They are the starting point.</p>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card reveal">
+        <span class="ghost">1</span>
+        <div class="rule rule-coral"></div>
+        <h3>Online sellers with a shop</h3>
+        <p>One stock for the website and the counter. No more selling what the shop already sold.</p>
+      </div>
+      <div class="aud-card reveal">
+        <span class="ghost">2</span>
+        <div class="rule rule-cobalt"></div>
+        <h3>Physical shops going online</h3>
+        <p>Smart management first, online store when you are ready, same catalog from day one.</p>
+      </div>
+      <div class="aud-card reveal">
+        <span class="ghost">3</span>
+        <div class="rule rule-mint"></div>
+        <h3>Retail, wholesale, resellers</h3>
+        <p>Three ways of selling, three prices, one system keeping them apart and together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap section book-grid">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--coral)">Book a meeting</p>
+      <h2 style="margin-top:18px">Talk to DSS about your shop</h2>
+      <p class="lede" style="margin-top:16px">No price list. Tell us about your shop, we meet, and pricing, hosting and support are agreed there.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>Leave your number</h3><p>Name and phone is enough. It takes under a minute.</p></div></li>
+        <li><span class="n">2</span><div><h3>We call to fix a time</h3><p>DSS calls you and sets the meeting around your shop hours.</p></div></li>
+        <li><span class="n">3</span><div><h3>Meet and get a quote</h3><p>See the system on your kind of stock, then pricing is agreed face to face.</p></div></li>
+      </ol>
+    </div>
+    <div class="form-card reveal">
+      <h3>Request a meeting</h3>
+      <p class="sub">DSS will call you to fix the time.</p>
+      <form id="book-form">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" required placeholder="e.g. Rahim Uddin" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone / WhatsApp</label>
+          <input id="f-phone" name="phone" required placeholder="01XXX-XXXXXX" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="f-business">Business name <span class="opt">(optional)</span></label>
+          <input id="f-business" name="business" placeholder="Your shop name" autocomplete="organization">
+        </div>
+        <button class="btn btn-cobalt" type="submit">Request a meeting <span class="arr">&rarr;</span></button>
+        <p class="form-note">No price list, no spam. One call, to fix the time.</p>
+        <p class="form-done" id="done" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <a class="logo" href="#"><span>o<span class="x">x</span>oo<span class="dot">.</span></span><span class="store">STORE</span></a>
+    <p class="footer-meta"><b>A product of DSS</b>, Digital Service Station<br>Everything behind your shop, managed in one place.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('book-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target, done = document.getElementById('done'), btn = form.querySelector('button[type=submit]');
+  var name = document.getElementById('f-name').value.trim();
+  var phone = document.getElementById('f-phone').value.trim();
+  var business = document.getElementById('f-business').value.trim();
+  btn.disabled = true; btn.textContent = 'Sending...';
+  done.classList.remove('show');
+  var fields = {
+    businessName: { stringValue: business },
+    name: { stringValue: name },
+    email: { stringValue: 'lead@oxoo.store' },
+    phone: { stringValue: phone },
+    subject: { stringValue: 'Oxoo appointment request' },
+    message: { stringValue: 'Oxoo appointment request from oxoo.store. Name: ' + name + '. Phone / WhatsApp: ' + phone + (business ? '. Business: ' + business : '') + '. Please call to fix a meeting time.' },
+    status: { stringValue: 'new' },
+    createdAt: { timestampValue: new Date().toISOString() }
+  };
+  var leadId = 'oxoo-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  fetch('https://firestore.googleapis.com/v1/projects/dss-lat/databases/(default)/documents/leads/' + leadId + '?currentDocument.exists=false', {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: fields })
+  }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    done.textContent = 'Request received. DSS will call you to fix the time.';
+    done.classList.add('show'); form.reset();
+    btn.textContent = 'Request sent';
+  }).catch(function () {
+    done.textContent = 'Sending failed. Please try again in a moment.';
+    done.classList.add('show');
+    btn.disabled = false; btn.textContent = 'Request a meeting';
+  });
+});
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
